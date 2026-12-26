@@ -230,7 +230,7 @@ fn landing(doc: &Document, ev: &Event, pane: u64) -> Option<panedrag::Landing> {
 			})
 			.last(),
 	}?;
-	Some(panedrag::Landing { space: Some(space), lit: group.head })
+	Some(panedrag::Landing { space: Some(space), lit: Some(group.head) })
 }
 
 /// Mounts the filter row into the sidebar: the field, and a Preferences

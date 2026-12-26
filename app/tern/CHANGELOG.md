@@ -13,6 +13,12 @@ versions (`src/changelog.rs`).
 
 ## Unreleased
 
+### Added
+
+#### Tabs
+
+- Drag a parked pane, or a block by its grip, onto empty space in the tab bar or sidebar to give it a new tab in that session
+
 ## 1.0.4
 
 ### Added
@@ -26,10 +32,6 @@ versions (`src/changelog.rs`).
 #### Plugins
 
 - Text in native UI can be struck through in its own color with the `strike` style
-
-#### Tabs
-
-- Drag a parked pane, or a block by its grip, onto empty space in the tab bar or sidebar to give it a new tab in that session
 
 ### Changed
 

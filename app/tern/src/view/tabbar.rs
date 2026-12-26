@@ -975,7 +975,7 @@ pub fn mount(app: &mut Tern) {
 		let empty = on == bar || on == inner || on == tabs || doc.has_class(on, "tb-sp");
 		// With vertical tabs the bar lists none: the sidebar takes the pane.
 		(empty && !doc.has_class(doc.root(), "tabs-v"))
-			.then_some(panedrag::Landing { space: None, lit: add_btn })
+			.then_some(panedrag::Landing { space: None, lit: Some(add_btn) })
 	});
 	super::files::drag::attach_new_tab(ui, add_btn);
 	tabdrag::attach(ui, tabs, List::Bar);
@@ -1140,6 +1140,7 @@ fn sync_prefs(app: &mut Tern) {
 /// Syncs the tabs and the widget bar.
 pub fn sync(app: &mut Tern) {
 	let _span = tracing::trace_span!("tabbar_sync").entered();
+	panedrag::track(app);
 	sync_find(app);
 	sync_prefs(app);
 	// Picked tabs that no longer hold (closed, another tab or session
